@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prompt Maestro - Detector de Topologías Cisco</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.6;
+    color: #2b2b2b;
+    max-width: 21cm;
+    margin: 0 auto;
+    padding: 2cm;
+    background: #fff;
+  }
+  h1 {
+    color: #049fd9;
+    border-bottom: 3px solid #049fd9;
+    padding-bottom: 10px;
+    font-size: 26px;
+    page-break-after: avoid;
+  }
+  h2 {
+    color: #049fd9;
+    border-left: 5px solid #049fd9;
+    padding-left: 12px;
+    margin-top: 30px;
+    font-size: 20px;
+    page-break-after: avoid;
+  }
+  h3 {
+    color: #1a1a1a;
+    font-size: 16px;
+    margin-top: 20px;
+    page-break-after: avoid;
+  }
+  h4 {
+    color: #555;
+    font-size: 14px;
+    margin-top: 15px;
+  }
+  .cover {
+    text-align: center;
+    padding: 60px 20px;
+    border: 2px solid #049fd9;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+  }
+  .cover h1 {
+    border: none;
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  .cover .subtitle {
+    color: #555;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+  .cover .date {
+    color: #888;
+    font-size: 14px;
+    margin-top: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 13px;
+  }
+  th {
+    background: #049fd9;
+    color: white;
+    padding: 10px;
+    text-align: left;
+  }
+  td {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+  }
+  tr:nth-child(even) { background: #f9f9f9; }
+  code {
+    background: #f4f4f4;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    color: #c7254e;
+  }
+  pre {
+    background: #2b2b2b;
+    color: #f8f8f2;
+    padding: 15px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.4;
+    page-break-inside: avoid;
+  }
+  pre code {
+    background: transparent;
+    color: #f8f8f2;
+    padding: 0;
+  }
+  .info-box {
+    background: #e7f5ff;
+    border-left: 4px solid #049fd9;
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 4px;
+  }
+  .warning-box {
+    background: #fff8e1;
+    border-left: 4px solid #ffa000;
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 4px;
+  }
+  ul, ol { margin: 10px 0; padding-left: 25px; }
+  li { margin-bottom: 5px; }
+  .phase {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 15px 0;
+    page-break-inside: avoid;
+  }
+  .phase-header {
+    background: #049fd9;
+    color: white;
+    padding: 8px 12px;
+    margin: -15px -15px 15px -15px;
+    border-radius: 6px 6px 0 0;
+    font-weight: bold;
+  }
+  .checklist li::marker { color: #049fd9; }
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    color: #888;
+    font-size: 12px;
+  }
+  @media print {
+    body { padding: 0; }
+    h1, h2, h3 { page-break-after: avoid; }
+    .phase, pre { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🔍 Detector de Topologías Cisco</h1>
+  <h2 style="border:none; padding:0; color:#555;">Prompt Maestro + Plan de Ejecución</h2>
+  <p class="subtitle">Aplicación Web con Visión Artificial (GPT-4 Vision) + Airtable</p>
+  <p class="date">Documento generado: 24 de junio de 2026</p>
+</div>
+
+<h1>📋 PROMPT MAESTRO COMPLETO</h1>
+
+<h2>🎯 Objetivo del Proyecto</h2>
+<p>Crear una aplicación web que permita subir una imagen (foto) o PDF de una topología de red creada en <strong>Cisco Packet Tracer</strong> y analizarla automáticamente mediante visión artificial (GPT-4 Vision) para detectar e identificar sus características principales, almacenando los resultados en Airtable.</p>
+
+<div class="info-box">
+<strong>Propósito:</strong> Automatizar el análisis de topologías de red para estudiantes y profesionales, extrayendo automáticamente: tipo de topología, dispositivos, conexiones, VLANs, IPs y generando un resumen descriptivo.
+</div>
+
+<h2>📱 Requisitos de Frontend</h2>
+<p><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript vanilla (sin frameworks pesados)</p>
+
+<h3>Componentes:</h3>
+<ol>
+  <li><strong>Formulario de subida:</strong>
+    <ul>
+      <li>Input de archivo (acepta: .jpg, .jpeg, .png, .pdf)</li>
+      <li>Validación de tamaño máximo: 10MB</li>
+      <li>Vista previa del archivo seleccionado</li>
+      <li>Selector de "Tipo de vista": Física / Lógica</li>
+      <li>Botón "Analizar Topología"</li>
+      <li>Indicador de carga (spinner)</li>
+    </ul>
+  </li>
+  <li><strong>Panel de resultados:</strong>
+    <ul>
+      <li>Tarjeta con tipo de topología detectada</li>
+      <li>Lista de dispositivos detectados</li>
+      <li>Contador de dispositivos</li>
+      <li>Descripción de conexiones, VLANs, IPs</li>
+      <li>Barra de confianza visual</li>
+      <li>Imagen original mostrada</li>
+    </ul>
+  </li>
+  <li><strong>Acciones:</strong>
+    <ul>
+      <li>Botón "Confirmar y Guardar"</li>
+      <li>Botón "Corregir Datos"</li>
+      <li>Botón "Nuevo Análisis"</li>
+    </ul>
+  </li>
+</ol>
+
+<h3>Diseño:</h3>
+<ul>
+  <li>Responsive (mobile-first)</li>
+  <li>Paleta: Azul Cisco (#049fd9) + Gris oscuro (#2b2b2b)</li>
+  <li>Feedback visual claro</li>
+</ul>
+
+<h2>⚙️ Requisitos de Backend</h2>
+<p><strong>Tecnologías:</strong> Node.js + Express</p>
+
+<h3>Endpoints:</h3>
+<table>
+  <tr><th>Endpoint</th><th>Método</th><th>Función</th></tr>
+  <tr><td><code>/api/analyze</code></td><td>POST</td><td>Recibe archivo, convierte PDF si aplica, envía a OpenAI, retorna JSON</td></tr>
+  <tr><td><code>/api/save</code></td><td>POST</td><td>Recibe datos validados, guarda en Airtable con imagen adjunta</td></tr>
+</table>
+
+<h3>Funcionalidades críticas:</h3>
+<ul>
+  <li>Conversión de PDF a imagen (<code>pdf2pic</code> o <code>pdf-poppler</code>)</li>
+  <li>Validación de archivos (tipo, tamaño, integridad)</li>
+  <li>Manejo de errores robusto</li>
+  <li>Variables de entorno para todas las claves API</li>
+</ul>
+
+<h2>🤖 Prompt de Sistema para OpenAI (CRÍTICO)</h2>
+<pre><code>Eres un experto en redes Cisco con conocimiento profundo de Cisco Packet Tracer.
+
+Tu tarea es analizar imágenes de topologías de red creadas en Packet Tracer e identificar:
+
+1. TIPO DE TOPOLOGÍA (elige UNA):
+   - Estrella: Todos los dispositivos conectados a un punto central
+   - Malla: Múltiples conexiones entre dispositivos
+   - Árbol: Estructura jerárquica con niveles
+   - Bus: Todos conectados a un cable troncal único
+   - Anillo: Dispositivos conectados en círculo
+   - Híbrida: Combinación de dos o más topologías
+
+2. DISPOSITIVOS DETECTADOS (iconos de Cisco):
+   - Router, Switch, PC, Servidor, Firewall, Access Point, Impresora, Teléfono IP
+
+3. CONEXIONES:
+   - Cable recto, cruzado, fibra óptica, serial, console
+
+4. VLANs (si es topología lógica)
+
+5. DIRECCIONES IP visibles
+
+FORMATO DE RESPUESTA (JSON estricto):
+{
+  "tipo_topologia": "...",
+  "dispositivos_detectados": [...],
+  "numero_dispositivos": 0,
+  "conexiones_detectadas": "...",
+  "vlans_detectadas": "...",
+  "direcciones_ip_visibles": "...",
+  "descripcion_general": "...",
+  "nivel_confianza": 85
+}</code></pre>
+
+<h2>🗄️ Estructura de Base de Datos en Airtable</h2>
+<p><strong>Tabla:</strong> Topologías_Analizadas</p>
+
+<table>
+  <tr><th>Campo</th><th>Tipo</th><th>Notas</th></tr>
+  <tr><td>Nombre</td><td>Single line text</td><td>Nombre del proyecto</td></tr>
+  <tr><td>Tipo Topología</td><td>Single select</td><td>Estrella, Malla, Árbol, Bus, Anillo, Híbrida</td></tr>
+  <tr><td>Dispositivos</td><td>Multiple select</td><td>Router, Switch, PC, Servidor, Firewall, etc.</td></tr>
+  <tr><td>Nº Dispositivos</td><td>Number</td><td>Entero</td></tr>
+  <tr><td>Conexiones</td><td>Long text</td><td>Descripción detallada</td></tr>
+  <tr><td>VLANs</td><td>Long text</td><td>Lista de VLANs</td></tr>
+  <tr><td>IPs visibles</td><td>Long text</td><td>Lista de IPs</td></tr>
+  <tr><td>Descripción</td><td>Long text</td><td>Resumen de la arquitectura</td></tr>
+  <tr><td>Confianza (%)</td><td>Number</td><td>0-100</td></tr>
+  <tr><td>Imagen</td><td>Attachment</td><td>Archivo original</td></tr>
+  <tr><td>Fecha análisis</td><td>Date</td><td>Automática</td></tr>
+  <tr><td>Tipo de vista</td><td>Single select</td><td>Física, Lógica</td></tr>
+</table>
+
+<div class="warning-box">
+<strong>⚠️ IMPORTANTE:</strong> Los nombres de campos en el payload JSON deben coincidir EXACTAMENTE con los de Airtable (mayúsculas, espacios, etc.)
+</div>
+
+<h2>🔐 Variables de Entorno (.env)</h2>
+<pre><code># OpenAI
+OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# Airtable
+AIRTABLE_API_KEY=patxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+AIRTABLE_BASE_ID=appxxxxxxxxxxxxxxxx
+AIRTABLE_TABLE_NAME=Topologías_Analizadas
+
+# Servidor
+PORT=3000
+NODE_ENV=development</code></pre>
+
+<h2>❌ Manejo de Errores</h2>
+<h3>Frontend:</h3>
+<ul>
+  <li>Archivo muy grande: "El archivo excede 10MB"</li>
+  <li>Tipo no soportado: "Solo se aceptan imágenes JPG/PNG o PDF"</li>
+  <li>Error de red: "Error de conexión, intenta nuevamente"</li>
+</ul>
+<h3>Backend:</h3>
+<ul>
+  <li>PDF corrupto: "No se pudo procesar el PDF"</li>
+  <li>API OpenAI error: "Error al analizar la imagen"</li>
+  <li>API Airtable error: "Error al guardar en base de datos"</li>
+</ul>
+
+<h2>🚀 Instrucciones de Ejecución Local</h2>
+<pre><code># 1. Instalar dependencias
+npm install
+
+# 2. Configurar variables de entorno
+cp .env.example .env
+# Editar .env con tus credenciales
+
+# 3. Ejecutar en desarrollo
+npm run dev
+
+# 4. Abrir en navegador
+http://localhost:3000</code></pre>
+
+<h2>✅ Criterios de Aceptación</h2>
+<ul class="checklist">
+  <li>Frontend permite subir imagen/PDF y muestra vista previa</li>
+  <li>Backend convierte PDF a imagen automáticamente</li>
+  <li>GPT-4 Vision analiza la topología y retorna JSON estructurado</li>
+  <li>Datos se muestran en pantalla para validación manual</li>
+  <li>Usuario puede editar datos antes de confirmar</li>
+  <li>Al confirmar, datos se guardan en Airtable correctamente</li>
+  <li>Imagen original se adjunta al registro de Airtable</li>
+  <li>Manejo de errores en todos los puntos críticos</li>
+  <li>No se exponen claves API en el frontend</li>
+  <li>App funciona en dispositivos móviles</li>
+</ul>
+
+<div style="page-break-before: always;"></div>
+
+<h1>🚀 PLAN DE EJECUCIÓN</h1>
+
+<div class="phase">
+  <div class="phase-header">FASE 1: SETUP Y CONFIGURACIÓN (4 horas)</div>
+  <p><strong>Objetivo:</strong> Preparar el entorno de desarrollo y estructura del proyecto</p>
+  <h4>Tareas:</h4>
+  <ol>
+    <li>Crear estructura de carpetas (public, src, routes, services, utils)</li>
+    <li>Inicializar proyecto Node.js: <code>npm init -y</code></li>
+    <li>Instalar dependencias: <code>express dotenv cors multer axios pdf2pic sharp</code></li>
+    <li>Crear archivo <code>.env.example</code></li>
+    <li>Configurar scripts en package.json</li>
+  </ol>
+  <p><strong>Entregable:</strong> Proyecto base corriendo con <code>npm run dev</code></p>
+</div>
+
+<div class="phase">
+  <div class="phase-header">FASE 2: FRONTEND BÁSICO (6 horas)</div>
+  <p><strong>Objetivo:</strong> Crear interfaz de usuario funcional</p>
+  <h4>Tareas:</h4>
+  <ol>
+    <li>Crear <code>index.html</code> con formulario y panel de resultados</li>
+    <li>Crear <code>styles.css</code> con diseño responsive y paleta Cisco</li>
+    <li>Crear <code>app.js</code> con lógica de subida, validación y renderizado</li>
+  </ol>
+  <p><strong>Entregable:</strong> Frontend completo y funcional</p>
+</div>
+
+<div class="phase">
+  <div class="phase-header">FASE 3: BACKEND - ENDPOINT DE ANÁLISIS (8 horas)</div>
+  <p><strong>Objetivo:</strong> Implementar procesamiento de archivos y análisis con OpenAI</p>
+  <h4>Tareas:</h4>
+  <ol>
+    <li>Crear <code>src/server.js</code> con configuración Express</li>
+    <li>Crear <code>src/routes/analyze.js</code></li>
+    <li>Crear <code>src/services/pdfConverter.js</code></li>
+    <li>Crear <code>src/services/openaiAnalyzer.js</code> con prompt especializado</li>
+    <li>Integrar todo en el endpoint</li>
+  </ol>
+  <p><strong>Entregable:</strong> Endpoint <code>/api/analyze</code> funcionando</p>
+</div>
+
+<div class="phase">
+  <div class="phase-header">FASE 4: BACKEND - ENDPOINT DE GUARDADO (4 horas)</div>
+  <p><strong>Objetivo:</strong> Implementar integración con Airtable</p>
+  <h4>Tareas:</h4>
+  <ol>
+    <li>Crear <code>src/routes/save.js</code></li>
+    <li>Crear <code>src/services/airtableService.js</code> con mapeo exacto de campos</li>
+    <li>Probar integración con Airtable</li>
+  </ol>
+  <p><strong>Entregable:</strong> Endpoint <code>/api/save</code> funcionando</p>
+</div>
+
+<div class="phase">
+  <div class="phase-header">FASE 5: INTEGRACIÓN Y TESTING (6 horas)</div>
+  <p><strong>Objetivo:</strong> Conectar frontend con backend y probar flujo completo</p>
+  <h4>Tareas:</h4>
+  <ol>
+    <li>Conectar frontend con endpoints reales</li>
+    <li>Testing end-to-end con múltiples casos</li>
+    <li>Ajustes finales y corrección de bugs</li>
+    <li>Testing con 5-10 topologías reales</li>
+  </ol>
+  <p><strong>Entregable:</strong> App completa funcionando</p>
+</div>
+
+<div class="phase">
+  <div class="phase-header">FASE 6: DOCUMENTACIÓN Y DESPLIEGUE (3 horas)</div>
+  <p><strong>Objetivo:</strong> Documentar el proyecto y preparar para producción</p>
+  <h4>Tareas:</h4>
+  <ol>
+    <li>Crear README.md completo</li>
+    <li>Preparar .gitignore</li>
+    <li>Crear instrucciones de despliegue (Render, Vercel)</li>
+    <li>Documentar limitaciones conocidas</li>
+  </ol>
+  <p><strong>Entregable:</strong> Proyecto documentado y listo para producción</p>
+</div>
+
+<h2>📊 Resumen de Tiempos</h2>
+<table>
+  <tr><th>Fase</th><th>Duración</th><th>Total Acumulado</th></tr>
+  <tr><td>Fase 1: Setup</td><td>4 horas</td><td>4 horas</td></tr>
+  <tr><td>Fase 2: Frontend</td><td>6 horas</td><td>10 horas</td></tr>
+  <tr><td>Fase 3: Backend Análisis</td><td>8 horas</td><td>18 horas</td></tr>
+  <tr><td>Fase 4: Backend Airtable</td><td>4 horas</td><td>22 horas</td></tr>
+  <tr><td>Fase 5: Integración</td><td>6 horas</td><td>28 horas</td></tr>
+  <tr><td>Fase 6: Documentación</td><td>3 horas</td><td>31 horas</td></tr>
+  <tr style="background:#049fd9; color:white;"><td><strong>TOTAL</strong></td><td colspan="2"><strong>~31 horas (4-5 días laborales)</strong></td></tr>
+</table>
+
+<h2>✅ Checklist Final</h2>
+<ul class="checklist">
+  <li>Frontend permite subir imagen/PDF</li>
+  <li>Vista previa funciona correctamente</li>
+  <li>Backend convierte PDF a imagen</li>
+  <li>GPT-4 Vision analiza topología</li>
+  <li>Datos se muestran para validación</li>
+  <li>Usuario puede editar datos</li>
+  <li>Datos se guardan en Airtable</li>
+  <li>Imagen se adjunta al registro</li>
+  <li>Manejo de errores en todos los puntos</li>
+  <li>No hay claves API expuestas en frontend</li>
+  <li>App funciona en móvil</li>
+  <li>README está completo</li>
+  <li>Se probó con al menos 5 topologías diferentes</li>
+</ul>
+
+<div class="footer">
+  <p><strong>Detector de Topologías Cisco Packet Tracer</strong></p>
+  <p>Documento generado el 24 de junio de 2026</p>
+</div>
+
+</body>
+</html>

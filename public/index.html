@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Topologías Cisco</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>🔍 Detector de Topologías Cisco</h1>
+            <p class="subtitle">Sube una imagen de tu topología en Packet Tracer y analízala con IA</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sección de subida -->
+        <section id="upload-section" class="card">
+            <h2>📤 Subir Topología</h2>
+            <form id="upload-form">
+                <div class="form-group">
+                    <label for="file-input">Selecciona una imagen o PDF:</label>
+                    <div class="file-drop-zone" id="file-drop-zone">
+                        <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                        <div class="drop-content">
+                            <span class="drop-icon">📁</span>
+                            <p>Arrastra un archivo aquí o <span class="browse-link">haz clic para seleccionar</span></p>
+                            <p class="drop-hint">JPG, PNG o PDF — Máximo 10MB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="preview-container" class="hidden">
+                    <img id="preview-image" src="" alt="Vista previa">
+                    <p id="preview-filename"></p>
+                    <button type="button" id="remove-file-btn" class="btn btn-secondary">✕ Quitar archivo</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="view-type">Tipo de vista:</label>
+                    <select id="view-type">
+                        <option value="Física">Física</option>
+                        <option value="Lógica">Lógica</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="project-name">Nombre del proyecto:</label>
+                    <input type="text" id="project-name" placeholder="Ej: Topología Oficina Principal" required>
+                </div>
+
+                <button type="submit" id="analyze-btn" class="btn btn-primary" disabled>
+                    🔍 Analizar Topología
+                </button>
+            </form>
+
+            <!-- Spinner de carga -->
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <p>Analizando topología con GPT-4 Vision...</p>
+                <p class="loading-hint">Esto puede tomar unos segundos</p>
+            </div>
+        </section>
+
+        <!-- Sección de resultados -->
+        <section id="results-section" class="card hidden">
+            <h2>📊 Resultados del Análisis</h2>
+
+            <div class="results-layout">
+                <div class="results-image">
+                    <img id="result-image" src="" alt="Topología analizada">
+                </div>
+
+                <div class="results-data">
+                    <!-- Confianza -->
+                    <div class="confidence-bar">
+                        <label>Nivel de confianza:</label>
+                        <div class="bar-track">
+                            <div id="confidence-fill" class="bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="confidence-value">0%</span>
+                    </div>
+
+                    <!-- Tipo de topología -->
+                    <div class="result-field">
+                        <label>Tipo de Topología:</label>
+                        <span id="result-topology" class="result-badge"></span>
+                    </div>
+
+                    <!-- Dispositivos -->
+                    <div class="result-field">
+                        <label>Dispositivos Detectados:</label>
+                        <span id="result-device-count" class="result-counter"></span>
+                        <div id="result-devices" class="tag-list"></div>
+                    </div>
+
+                    <!-- Conexiones -->
+                    <div class="result-field">
+                        <label>Conexiones:</label>
+                        <textarea id="result-connections" rows="3" readonly></textarea>
+                    </div>
+
+                    <!-- VLANs -->
+                    <div class="result-field">
+                        <label>VLANs Detectadas:</label>
+                        <textarea id="result-vlans" rows="2" readonly></textarea>
+                    </div>
+
+                    <!-- IPs -->
+                    <div class="result-field">
+                        <label>Direcciones IP:</label>
+                        <textarea id="result-ips" rows="2" readonly></textarea>
+                    </div>
+
+                    <!-- Descripción general -->
+                    <div class="result-field">
+                        <label>Descripción General:</label>
+                        <textarea id="result-description" rows="4" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acciones -->
+            <div class="result-actions">
+                <button id="save-btn" class="btn btn-primary">✅ Confirmar y Guardar</button>
+                <button id="edit-btn" class="btn btn-secondary">✏️ Corregir Datos</button>
+                <button id="new-analysis-btn" class="btn btn-outline">🔄 Nuevo Análisis</button>
+            </div>
+
+            <!-- Mensaje de guardado -->
+            <div id="save-message" class="hidden"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Detector de Topologías Cisco Packet Tracer — GPT-4 Vision + Airtable</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
