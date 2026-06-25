@@ -5,6 +5,8 @@ const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
 
+const os = require("os");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -21,7 +23,9 @@ if (missingEnvVars.length > 0) {
 }
 
 // Crear directorio de uploads si no existe
-const uploadsDir = path.join(__dirname, "..", "uploads");
+const uploadsDir = process.env.VERCEL
+    ? path.join(os.tmpdir(), "uploads")
+    : path.join(__dirname, "..", "uploads");
 if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });
 }
@@ -74,11 +78,15 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: "Error interno del servidor" });
 });
 
-// ===== Iniciar servidor =====
-app.listen(PORT, () => {
-    console.log(`✅ Servidor corriendo en http://localhost:${PORT}`);
-    console.log(`   Entorno: ${process.env.NODE_ENV || "development"}`);
-    console.log(`   OpenAI: ${process.env.OPENAI_API_KEY ? "✅ Configurado" : "❌ No configurado"}`);
-    console.log(`   Airtable: ${process.env.AIRTABLE_API_KEY ? "✅ Configurado" : "❌ No configurado"}`);
-    console.log(`\n   Abre http://localhost:${PORT} en tu navegador\n`);
-});
+// ===== Iniciar servidor (solo si no es Vercel) =====
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`✅ Servidor corriendo en http://localhost:${PORT}`);
+        console.log(`   Entorno: ${process.env.NODE_ENV || "development"}`);
+        console.log(`   OpenAI: ${process.env.OPENAI_API_KEY ? "✅ Configurado" : "❌ No configurado"}`);
+        console.log(`   Airtable: ${process.env.AIRTABLE_API_KEY ? "✅ Configurado" : "❌ No configurado"}`);
+        console.log(`\n   Abre http://localhost:${PORT} en tu navegador\n`);
+    });
+}
+
+module.exports = app;

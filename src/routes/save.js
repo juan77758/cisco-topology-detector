@@ -6,10 +6,14 @@ const { saveRecord } = require("../services/airtableService");
 
 const router = express.Router();
 
-// Multer config para接收 imágenes en el guardado
+const os = require("os");
+
+// Multer config para recibir imágenes en el guardado
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        const dir = path.join(__dirname, "..", "..", "uploads");
+        const dir = process.env.VERCEL
+            ? path.join(os.tmpdir(), "uploads")
+            : path.join(__dirname, "..", "..", "uploads");
         if (!fs.existsSync(dir)) {
             fs.mkdirSync(dir, { recursive: true });
         }
